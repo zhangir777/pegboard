@@ -6,7 +6,7 @@ Built for the Cognizant Open Agentic Web Challenge (Devpost, 2026). It is a demo
 
 ## Try it
 
-Open the site, or run it on your computer. There is nothing to install or build.
+Open https://zhangirakhmetov.me/pegboard/, or run it on your computer. There is nothing to install or build.
 
 ```
 npx serve .
