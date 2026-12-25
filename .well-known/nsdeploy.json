@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pegboard",
+      "front_man": "tool_librarian",
+      "aliases": [
+        "pegboard",
+        "tool_librarian"
+      ],
+      "url": "pegboard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

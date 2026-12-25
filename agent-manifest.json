@@ -1,0 +1,83 @@
+{
+  "brand": "Pegboard Assistant",
+  "networks": [
+    {
+      "name": "pegboard",
+      "front_man": "tool_librarian",
+      "hocon": "./pegboard.network.json",
+      "description": "Find the right tools for a home job, pick dates and reserve them.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which tools can I take home today?",
+        "I want to put up a shelf. What do I need?",
+        "Put a hammer and a tape measure in my tray",
+        "When can I have the drill and the level together?",
+        "Reserve my tray",
+        "Can you deliver the tools to my flat?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pegboard",
+    "front_man": "tool_librarian",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f6558"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pegboard",
+        "front_man": "tool_librarian",
+        "aliases": [
+          "pegboard",
+          "tool_librarian"
+        ],
+        "url": "pegboard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_tool_wall",
+      "get_job_guide",
+      "find_dates",
+      "set_dates",
+      "add_to_tray",
+      "remove_from_tray",
+      "reserve_tray"
+    ]
+  }
+}

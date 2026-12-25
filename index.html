@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pegboard: borrow a tool for the weekend</title>
+  <meta name="description" content="A demo tool library. Pick your dates, take tools off the wall and reserve them, or ask the assistant to do it with you.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="art-hammer" viewBox="0 0 120 120"><rect x="54" y="30" width="12" height="60" rx="4" fill="var(--w)"/><rect x="51" y="66" width="18" height="48" rx="7" fill="var(--h)"/><path d="M26 12h16l6 5h26c13 0 22 7 26 21-10-7-19-8-27-5l-5 3H48l-6 4H26z" fill="var(--s)"/></symbol>
+    <symbol id="art-drill" viewBox="0 0 120 120"><rect x="4" y="33" width="24" height="4" fill="var(--s)"/><path d="M38 24l-14 5v12l14 5z" fill="var(--d)"/><path d="M60 40h22l8 46H68z" fill="var(--h)"/><rect x="36" y="20" width="56" height="30" rx="9" fill="var(--h)"/><rect x="54" y="50" width="10" height="14" rx="4" fill="var(--d)"/><rect x="56" y="86" width="46" height="20" rx="4" fill="var(--d)"/><rect x="72" y="28" width="12" height="3" fill="var(--d)"/><rect x="72" y="34" width="12" height="3" fill="var(--d)"/><rect x="72" y="40" width="12" height="3" fill="var(--d)"/></symbol>
+    <symbol id="art-level" viewBox="0 0 240 120"><rect x="12" y="40" width="216" height="40" rx="5" fill="var(--y)"/><rect x="12" y="40" width="9" height="40" rx="3" fill="var(--d)"/><rect x="219" y="40" width="9" height="40" rx="3" fill="var(--d)"/><rect x="98" y="46" width="44" height="17" rx="8" fill="var(--v)"/><rect x="113" y="48" width="14" height="10" rx="5" fill="var(--d)" opacity=".35"/><circle cx="54" cy="60" r="11" fill="var(--v)"/><circle cx="186" cy="60" r="11" fill="var(--v)"/><rect x="52" y="50" width="4" height="20" fill="var(--d)" opacity=".35"/><rect x="184" y="50" width="4" height="20" fill="var(--d)" opacity=".35"/></symbol>
+    <symbol id="art-wrench" viewBox="0 0 120 120"><path d="M53 44h14l5 58a12 12 0 0 1-24 0z" fill="var(--s)"/><path d="M38 16L50 6v22h18V8l14 8c7 11 5 26-6 33l-7 5H51l-8-5C33 41 31 26 38 16z" fill="var(--s)"/><rect x="51" y="36" width="17" height="7" rx="2" fill="var(--d)"/><circle cx="60" cy="102" r="5" fill="var(--b)"/></symbol>
+    <symbol id="art-pliers" viewBox="0 0 120 120"><path d="M49 52C42 34 45 18 58 8v40z" fill="var(--s)"/><path d="M71 52c7-18 4-34-9-44v40z" fill="var(--s)"/><path d="M66 46C44 62 34 84 36 113h12c-1-26 6-42 24-56z" fill="var(--h)"/><path d="M54 46c22 16 32 38 30 67H72c1-26-6-42-24-56z" fill="var(--h)"/><circle cx="60" cy="50" r="12" fill="var(--s)"/><circle cx="60" cy="50" r="4" fill="var(--d)"/></symbol>
+    <symbol id="art-handsaw" viewBox="0 0 240 120"><path d="M70 38L228 60V72L224 77L220 73L216 78L212 74L208 79L204 75L200 80L196 76L192 81L188 77L184 82L180 78L176 83L172 79L168 84L164 80L160 85L156 81L152 86L148 81L144 87L140 82L136 88L132 83L128 89L124 84L120 90L116 85L112 91L108 86L104 92L100 87L96 93L92 88L88 94L84 89L80 95L76 90H70z" fill="var(--s)"/><path d="M28 30h40c8 0 12 6 12 14v40c0 8-5 13-13 13H36c-7 0-10-6-14-12L11 50c-4-10 4-20 17-20z" fill="var(--w)"/><rect x="31" y="46" width="30" height="34" rx="12" fill="var(--b)"/><circle cx="71" cy="46" r="3" fill="var(--d)"/><circle cx="71" cy="82" r="3" fill="var(--d)"/></symbol>
+    <symbol id="art-tape" viewBox="0 0 120 120"><rect x="82" y="80" width="28" height="7" fill="var(--s)"/><rect x="107" y="78" width="4" height="17" fill="var(--d)"/><path d="M38 22h34c12 0 20 8 20 20v45H22V38c0-9 7-16 16-16z" fill="var(--y)"/><circle cx="56" cy="54" r="21" fill="var(--d)"/><circle cx="56" cy="54" r="8" fill="var(--y)"/></symbol>
+    <symbol id="art-screwdrivers" viewBox="0 0 120 120"><rect x="22" y="50" width="6" height="58" fill="var(--s)"/><path d="M20 104h10v8H20z" fill="var(--s)"/><rect x="16" y="10" width="18" height="46" rx="7" fill="var(--h)"/><rect x="57" y="48" width="6" height="50" fill="var(--s)"/><path d="M57 98h6l-3 8z" fill="var(--s)"/><rect x="51" y="10" width="18" height="42" rx="7" fill="var(--y)"/><rect x="92" y="42" width="5" height="40" fill="var(--s)"/><path d="M92 82h5l-2 7z" fill="var(--s)"/><rect x="86" y="10" width="17" height="36" rx="7" fill="var(--h)"/></symbol>
+    <symbol id="art-jigsaw" viewBox="0 0 120 120"><path d="M34 72h9v38l-9-8z" fill="var(--s)"/><path d="M20 66V44c0-14 10-24 25-24h42c12 0 19 7 19 18v28z" fill="var(--h)"/><rect x="48" y="32" width="44" height="14" rx="7" fill="var(--b)"/><path d="M20 50h22v16H20z" fill="var(--d)"/><rect x="12" y="66" width="100" height="8" rx="2" fill="var(--s)"/></symbol>
+    <symbol id="art-sander" viewBox="0 0 120 120"><path d="M88 44h14c8 0 12 6 12 15s-5 17-13 17H88z" fill="var(--s)"/><path d="M26 58c0-22 13-34 32-34h14c13 0 20 8 20 20v14z" fill="var(--h)"/><rect x="24" y="56" width="70" height="22" rx="3" fill="var(--d)"/><rect x="14" y="80" width="90" height="14" rx="2" fill="var(--y)"/></symbol>
+    <symbol id="art-heatgun" viewBox="0 0 120 120"><path d="M34 28H8v18h26z" fill="var(--s)"/><path d="M58 46h22l9 56c0 4-2 6-5 6H70c-3 0-5-2-6-5z" fill="var(--h)"/><rect x="30" y="20" width="58" height="34" rx="11" fill="var(--h)"/><rect x="80" y="25" width="16" height="24" rx="5" fill="var(--d)"/><rect x="51" y="54" width="10" height="15" rx="4" fill="var(--d)"/></symbol>
+    <symbol id="art-studfinder" viewBox="0 0 120 120"><path d="M38 10h44c8 0 12 6 11 13l-7 78c-1 6-5 9-11 9H45c-6 0-10-3-11-9l-7-78c-1-7 3-13 11-13z" fill="var(--y)"/><rect x="40" y="22" width="40" height="22" rx="3" fill="var(--d)"/><rect x="58" y="26" width="4" height="14" fill="var(--v)"/><circle cx="60" cy="64" r="10" fill="var(--h)"/><rect x="46" y="86" width="28" height="3" fill="var(--d)"/><rect x="46" y="93" width="28" height="3" fill="var(--d)"/></symbol>
+    <symbol id="art-knife" viewBox="0 0 120 120"><path d="M32 10h56l-12 46H44z" fill="var(--s)"/><rect x="47" y="54" width="26" height="10" rx="2" fill="var(--d)"/><rect x="49" y="62" width="22" height="50" rx="10" fill="var(--w)"/><circle cx="60" cy="102" r="3.5" fill="var(--b)"/></symbol>
+    <symbol id="art-caulkgun" viewBox="0 0 240 120"><rect x="8" y="48" width="66" height="5" fill="var(--s)"/><path d="M8 48h5v18H8z" fill="var(--s)"/><path d="M190 42l40 6v6l-40 6z" fill="var(--v)"/><rect x="78" y="36" width="108" height="30" fill="var(--v)"/><rect x="104" y="36" width="50" height="30" fill="var(--y)"/><rect x="184" y="30" width="7" height="42" rx="2" fill="var(--d)"/><rect x="66" y="66" width="124" height="6" fill="var(--d)"/><path d="M58 34h20v36l-7 40H55l5-40z" fill="var(--h)"/><path d="M84 72h11L84 108h-9z" fill="var(--d)"/></symbol>
+  </svg>
+
+  <a class="skip" href="#wall">Skip to the tool wall</a>
+
+  <header class="top">
+    <h1>Pegboard</h1>
+    <p class="lead">Borrow a tool for up to a week. Pay a deposit at the desk and get it back with the tool.</p>
+    <p class="demo">This is a demo. There is no real desk, and reloading the page hangs every tool back.</p>
+  </header>
+
+  <main>
+    <section class="plan" aria-label="Dates and job">
+      <div class="field">
+        <label for="pickup">Pick up</label>
+        <input type="date" id="pickup" aria-describedby="dates-message">
+      </div>
+      <div class="field">
+        <label for="return">Bring back</label>
+        <input type="date" id="return" aria-describedby="dates-message">
+      </div>
+      <div class="field job">
+        <label for="job">What are you fixing?</label>
+        <select id="job">
+          <option value="">Show every tool</option>
+            <option value="shelf">Hang a shelf</option>
+            <option value="tap">Fix a dripping tap</option>
+            <option value="drywall">Patch a hole in drywall</option>
+            <option value="bath">Reseal a bath</option>
+            <option value="board">Cut a board to length</option>
+            <option value="paint">Strip old paint</option>
+        </select>
+      </div>
+      <a class="ask" href="#assistant">Ask Pegboard to plan it</a>
+      <p class="message" id="dates-message" role="status"></p>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title" hidden>
+      <h2 id="guide-title"></h2>
+      <p class="warning" id="guide-warning" hidden></p>
+      <div class="guide-columns">
+        <div>
+          <h3>Tools</h3>
+          <ul id="guide-tools"></ul>
+          <h3>Buy yourself</h3>
+          <p id="guide-buy"></p>
+        </div>
+        <div>
+          <h3>Steps</h3>
+          <ol id="guide-steps"></ol>
+        </div>
+      </div>
+      <button type="button" class="quiet" id="guide-add">Put these tools in my tray</button>
+    </section>
+
+    <section class="board" id="wall" aria-labelledby="wall-heading">
+      <h2 id="wall-heading" class="hidden-heading">Tool wall</h2>
+      <ul class="wall">
+          <li>
+            <button type="button" class="hook" id="hook-hammer" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-hammer"/></svg><svg class="tool"><use href="#art-hammer"/></svg></span>
+              <span class="name">Claw hammer</span>
+              <span class="tag" id="tag-hammer" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-drill" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-drill"/></svg><svg class="tool"><use href="#art-drill"/></svg></span>
+              <span class="name">Cordless drill</span>
+              <span class="tag" id="tag-drill" hidden></span>
+            </button>
+          </li>
+          <li class="wide">
+            <button type="button" class="hook" id="hook-level" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-level"/></svg><svg class="tool"><use href="#art-level"/></svg></span>
+              <span class="name">Spirit level</span>
+              <span class="tag" id="tag-level" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-wrench" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-wrench"/></svg><svg class="tool"><use href="#art-wrench"/></svg></span>
+              <span class="name">Adjustable wrench</span>
+              <span class="tag" id="tag-wrench" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-pliers" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-pliers"/></svg><svg class="tool"><use href="#art-pliers"/></svg></span>
+              <span class="name">Slip-joint pliers</span>
+              <span class="tag" id="tag-pliers" hidden></span>
+            </button>
+          </li>
+          <li class="wide">
+            <button type="button" class="hook" id="hook-handsaw" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-handsaw"/></svg><svg class="tool"><use href="#art-handsaw"/></svg></span>
+              <span class="name">Hand saw</span>
+              <span class="tag" id="tag-handsaw" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-tape" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-tape"/></svg><svg class="tool"><use href="#art-tape"/></svg></span>
+              <span class="name">Tape measure</span>
+              <span class="tag" id="tag-tape" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-screwdrivers" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-screwdrivers"/></svg><svg class="tool"><use href="#art-screwdrivers"/></svg></span>
+              <span class="name">Screwdriver set</span>
+              <span class="tag" id="tag-screwdrivers" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-jigsaw" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-jigsaw"/></svg><svg class="tool"><use href="#art-jigsaw"/></svg></span>
+              <span class="name">Jigsaw</span>
+              <span class="tag" id="tag-jigsaw" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-sander" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-sander"/></svg><svg class="tool"><use href="#art-sander"/></svg></span>
+              <span class="name">Palm sander</span>
+              <span class="tag" id="tag-sander" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-heatgun" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-heatgun"/></svg><svg class="tool"><use href="#art-heatgun"/></svg></span>
+              <span class="name">Heat gun</span>
+              <span class="tag" id="tag-heatgun" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-studfinder" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-studfinder"/></svg><svg class="tool"><use href="#art-studfinder"/></svg></span>
+              <span class="name">Stud finder</span>
+              <span class="tag" id="tag-studfinder" hidden></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="hook" id="hook-knife" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-knife"/></svg><svg class="tool"><use href="#art-knife"/></svg></span>
+              <span class="name">Filling knife</span>
+              <span class="tag" id="tag-knife" hidden></span>
+            </button>
+          </li>
+          <li class="wide">
+            <button type="button" class="hook" id="hook-caulkgun" aria-pressed="false">
+              <span class="art" aria-hidden="true"><svg class="shadow"><use href="#art-caulkgun"/></svg><svg class="tool"><use href="#art-caulkgun"/></svg></span>
+              <span class="name">Sealant gun</span>
+              <span class="tag" id="tag-caulkgun" hidden></span>
+            </button>
+          </li>
+          <li class="sign" aria-hidden="true">Open Tuesday to Saturday</li>
+      </ul>
+      <div class="wall-foot">
+        <p class="message" id="wall-message" role="status">Press a tool to put it in your tray.</p>
+        <button type="button" class="quiet" id="wall-fix" hidden></button>
+      </div>
+    </section>
+
+    <section class="tray" aria-labelledby="tray-heading">
+      <h2 id="tray-heading">Your tray</h2>
+      <div class="tray-columns">
+        <div class="tray-items">
+          <p id="tray-empty">Nothing here yet. A loan is three tools at most.</p>
+          <ul id="tray-list"></ul>
+          <div class="safety" id="safety" hidden>
+            <h3>Read before you borrow</h3>
+            <ul id="safety-list"></ul>
+            <label class="check"><input type="checkbox" id="safety-read"> I have read this</label>
+          </div>
+        </div>
+        <form id="tray-form" class="tray-form">
+          <dl>
+            <div><dt>Dates</dt><dd id="tray-dates"></dd></div>
+            <div><dt>Deposit</dt><dd id="tray-deposit"></dd></div>
+          </dl>
+          <button type="submit" class="main">Reserve these tools</button>
+          <p class="message" id="tray-message" role="status"></p>
+        </form>
+      </div>
+      <div class="slip" id="slip" hidden>
+        <p class="slip-code"><span>Pickup code</span> <strong id="slip-code"></strong></p>
+        <dl>
+          <div><dt>Tools</dt><dd id="slip-tools"></dd></div>
+          <div><dt>Dates</dt><dd id="slip-dates"></dd></div>
+          <div><dt>Deposit</dt><dd id="slip-deposit"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Pegboard</h2>
+      <p class="lead-in">Tell it what is broken. It checks which tools are on the wall, finds dates that work and fills your tray.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Pegboard is a demo built for the Open Agentic Web Challenge. <a href="https://github.com/zhangir777/pegboard">Read the code on GitHub</a></p>
+  </footer>
+</body>
+</html>
